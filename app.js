@@ -68,6 +68,8 @@ const ui = {
   cancel: byId("cancel-extract"),
   tryOther: byId("try-other-model"),
   status: byId("source-status"),
+  guide: byId("guide-dialog"),
+  guideSettings: byId("guide-settings"),
   settings: byId("settings-dialog"),
   openSettings: byId("open-settings"),
   key: byId("api-key"),
@@ -141,7 +143,7 @@ function renderSource() {
     : "Tài liệu mẫu";
   ui.remove.hidden = !source;
   ui.pick.textContent = source ? "Đổi tệp" : "Chọn tệp";
-  ui.pick.disabled = ui.remove.disabled = ui.extract.disabled = ui.openSettings.disabled = busy;
+  ui.pick.disabled = ui.remove.disabled = ui.extract.disabled = ui.openSettings.disabled = ui.guideSettings.disabled = busy;
   ui.cancel.hidden = !busy;
   ui.extract.querySelector("span").textContent = busy ? "Đang bóc tách…" : "Bóc tách dữ liệu";
 }
@@ -686,6 +688,11 @@ for (const eventName of ["dragover", "drop"]) {
   });
 }
 
+byId("open-guide").addEventListener("click", () => ui.guide.showModal());
+ui.guideSettings.addEventListener("click", () => {
+  ui.guide.close();
+  openSettings();
+});
 ui.openSettings.addEventListener("click", () => openSettings());
 ui.toggleKey.addEventListener("click", () => setKeyVisibility(ui.key.type === "password"));
 ui.key.addEventListener("input", () => ui.key.setCustomValidity(""));

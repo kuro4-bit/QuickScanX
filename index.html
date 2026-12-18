@@ -17,6 +17,7 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v5a2 2 0 0 0 2 2h5M8 14h8m-8 3h6"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m21 16-5-5L5 21"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.7 2.3 2 .9 2.2-1.1 2 3.5-1.6 1.8v2.3l1.6 1.8-2 3.5-2.2-1.1-2 .9L14 20h-4l-.7-2.2-2-.9-2.2 1.1-2-3.5 1.6-1.8v-2.3L3.1 8.6l2-3.5 2.2 1.1 2-.9z"/><circle cx="12" cy="11.5" r="2.8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2m0 3h.01"/></symbol>
     <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 3c.9 4.2 2.8 6.1 7 7-4.2.9-6.1 2.8-7 7-.9-4.2-2.8-6.1-7-7 4.2-.9 6.1-2.8 7-7Zm8 10c.4 2 1.6 3.2 3.5 3.5-1.9.4-3.1 1.6-3.5 3.5-.4-1.9-1.6-3.1-3.5-3.5 1.9-.3 3.1-1.5 3.5-3.5ZM19 3v5m-2.5-2.5h5"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m4 5v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -37,11 +38,17 @@
         <span class="brand-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
         Bảng Gọn
       </a>
-      <button id="open-settings" class="button button-outline settings-button" type="button">
-        <svg class="icon"><use href="#i-settings"/></svg>
-        Cấu hình API
-        <span id="key-indicator" class="key-indicator" title="Chưa nhập khóa Gemini" hidden></span>
-      </button>
+      <div class="topbar-actions">
+        <button id="open-guide" class="button button-outline" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+          Hướng dẫn
+        </button>
+        <button id="open-settings" class="button button-outline settings-button" type="button">
+          <svg class="icon"><use href="#i-settings"/></svg>
+          Cấu hình API
+          <span id="key-indicator" class="key-indicator" title="Chưa nhập khóa Gemini" hidden></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -140,6 +147,35 @@
       </section>
     </div>
   </main>
+
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <h2 id="guide-title">Hướng dẫn sử dụng</h2>
+        <button class="icon-button close-dialog" type="button" aria-label="Đóng hướng dẫn"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p>Bạn có thể sửa và xuất bảng mẫu ngay.</p>
+      <ol class="guide-steps">
+        <li>
+          <strong>Nhập khóa Gemini</strong>
+          <p>Tạo khóa API, dán vào <b>Cấu hình API</b> rồi bấm <b>Lưu cấu hình</b>.</p>
+          <a class="text-link" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Tạo khóa trong Google AI Studio <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </li>
+        <li>
+          <strong>Chọn tệp và bóc tách</strong>
+          <p>Kéo thả ảnh hoặc PDF tối đa <b>14 MB</b>. Bấm <b>Bóc tách dữ liệu</b> để tạo bảng.</p>
+        </li>
+        <li>
+          <strong>Sửa và xuất bảng</strong>
+          <p>Nhấp vào ô hoặc tên cột để sửa. Bấm <b>Xuất Excel</b> hoặc <b>Xuất CSV</b> để tải bảng đã sửa.</p>
+        </li>
+      </ol>
+      <p class="guide-note">Nếu gặp lỗi kết nối, vào <b>Cấu hình API → Kiểm tra API</b>.</p>
+      <div class="dialog-actions">
+        <button id="guide-settings" class="button button-primary" type="button">Mở cấu hình API</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <form id="settings-form" class="dialog-inner">

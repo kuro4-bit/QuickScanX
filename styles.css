@@ -52,6 +52,8 @@ h1, h2, p { margin: 0; }
 .container { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
 .topbar { background: #fff; border-bottom: 1px solid var(--line); }
 .topbar-inner { display: flex; height: 70px; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar-actions { display: flex; gap: 8px; }
+.topbar-actions .icon { color: #65738a; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -89,7 +91,6 @@ h1, h2, p { margin: 0; }
 .button-outline { color: #2d3b52; border-color: #dce4ef; background: #fff; }
 .button-outline:hover:enabled { border-color: #bccae0; background: #f6f8fc; }
 .settings-button { padding-inline: 12px; }
-.settings-button .icon { color: #65738a; }
 .key-indicator { width: 7px; height: 7px; border-radius: 50%; background: #159467; }
 .button-primary { color: white; background: var(--primary); }
 .button-primary:hover:enabled { background: var(--primary-dark); }
@@ -323,6 +324,11 @@ dialog::backdrop { background: #15233b66; }
 .text-link { display: inline-flex; gap: 4px; align-items: center; margin-top: 8px; color: var(--primary-dark); font-size: 12px; text-underline-offset: 2px; }
 .text-link .icon { width: 14px; height: 14px; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.guide-steps { margin: 16px 0; padding-left: 22px; font-size: 13px; line-height: 1.5; }
+.guide-steps li + li { margin-top: 13px; }
+.guide-steps li::marker { color: var(--primary); font-weight: 700; }
+.guide-steps p { margin-top: 3px; }
+.guide-note { padding: 10px 12px; border-radius: 8px; background: var(--soft-blue); }
 .api-check-status { overflow-wrap: anywhere; }
 .api-check-status[data-error] { color: #a72e3e; }
 .preview-dialog { width: min(740px, calc(100% - 28px)); }
@@ -353,6 +359,11 @@ dialog::backdrop { background: #15233b66; }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .source-column { gap: 10px; }
   .drop-zone { margin-top: 16px; }
+}
+@media (max-width: 450px) {
+  .topbar-inner { flex-direction: column; align-items: stretch; height: auto; gap: 9px; padding-block: 10px; }
+  .brand { align-self: flex-start; }
+  .topbar-actions .button { flex: 1; }
 }
 @media (max-width: 375px) {
   .steps { gap: 4px; }
