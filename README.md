@@ -4,7 +4,7 @@ QuickScanX (Bảng Gọn) trích xuất bảng từ ảnh và PDF bằng Gemini.
 
 ## Dùng ngay
 
-1. **Mở trang.** Tải ZIP, giải nén rồi mở `index.html` bằng trình duyệt. Bạn có thể sửa và xuất bảng mẫu ngay. [Tải QuickScanX (.zip)](https://github.com/kuro4-bit/QuickScanX/archive/refs/heads/main.zip)
+1. **Mở trang.** Tải ZIP, giải nén rồi mở `index.html` bằng trình duyệt. Bạn có thể sửa và xuất bảng mẫu ngay. [Tải QuickScanX (.zip)](https://github.com/kuro4-bit/QuickScanX/archive/refs/heads/main.zip) hoặc dùng ngay ở link:https://kuro4-bit.github.io/QuickScanX
 2. **Nhập khóa Gemini.** Tạo khóa API, mở **Cấu hình API**, dán khóa và bấm **Lưu cấu hình**. [Tạo khóa trong Google AI Studio](https://aistudio.google.com/api-keys)
 3. **Bóc tách.** Kéo thả hoặc bấm **Chọn tệp**. Trang nhận mỗi lần một tệp PDF, JPG, PNG hoặc WEBP tối đa **14 MB**. Bấm **Bóc tách dữ liệu**.
 4. **Kiểm tra và xuất.** Nhấp vào ô hoặc tên cột để sửa. Bấm **Xuất Excel** (`.xlsx`) hoặc **Xuất CSV** (`.csv`) để tải bảng đã sửa.
